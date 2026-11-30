@@ -82,7 +82,6 @@ nav a:hover { color: var(--text); }
   font-weight: 600;
 }
 
-/* HERO */
 .hero {
   padding-block: 90px 80px;
   display: grid;
@@ -142,7 +141,6 @@ h1 em { color: var(--accent); font-style: normal; }
 }
 .strip span { flex-shrink: 0; }
 
-/* SECTIONS */
 .section { padding-block: 72px; border-bottom: 1px solid var(--border); }
 .section-head {
   display: flex;
@@ -155,7 +153,6 @@ h2 { font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.03em; font-weight: 60
 h2 em { color: var(--accent); font-style: normal; }
 .section-head p { max-width: 260px; font-size: 13px; color: var(--muted); }
 
-/* CARDS */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .profile {
   background: var(--surface);
@@ -249,7 +246,6 @@ h2 em { color: var(--accent); font-style: normal; }
 .price strong { font-size: 20px; color: var(--accent); font-weight: 600; }
 .price button { padding: 9px 14px; font-size: 11px; }
 
-/* VIP */
 .vip-program {
   padding: 40px;
   background: var(--surface);
@@ -276,7 +272,6 @@ h2 em { color: var(--accent); font-style: normal; }
   white-space: nowrap;
 }
 
-/* REVIEWS */
 .review {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -304,7 +299,6 @@ footer {
   text-transform: uppercase;
 }
 
-/* DIALOG */
 dialog {
   border: 1px solid var(--border);
   background: var(--surface);
@@ -439,13 +433,13 @@ dialog select {
   </div>
 </dialog>
 <script>
-const people=[{name:'Паша',role:'01 / Жёсткий босс',description:'Доминирующий, грубый. Любит контролировать, унижать и заставлять просить. Кончает куда захочет.',initial:'П',services:[['Глубокий минет с плевками и пощёчинами',4000],['Золотой дождь на лицо и в рот',12000],['Трах в глотку до рвотного рефлекса',18000],['Жёсткий секс в пизду с удержанием за волосы',25000],['Полное доминирование: рот, пизда, лицо, сперма везде',45000]]},{name:'Андрюха',role:'02 / Грязный самец',description:'Дикий, без тормозов. Готов на любую грязь и чтобы его самого жёстко использовали.',initial:'А',services:[['Отсос стоя с слюнями до колен',3500],['Страпон в жопу — пусть трахнет его',15000],['Двойное проникновение (страпон + член)',22000],['Грязный фут-фетиш + минет с ног',10000],['Полный грязный сет: слюни, пот, страпон, сперма',50000]]},{name:'Лёха',role:'03 / Тихий извращенец',description:'Молчаливый специалист по самым стыдным и запретным желаниям. Делает то, о чём другие стесняются просить.',initial:'Л',services:[['Долгое вылизывание ануса и яиц',8000],['Золотой дождь на тело + римминг',16000],['Рука в жопе до локтя (фистинг)',28000],['Подчинение: лицо в жопе + сперма в рот',35000],['Максимум: фистинг, золотой дождь, сперма, полное унижение',60000]]}];
-const vip={name:'VIP / Весь состав',services:[['Трое сразу: доминирование, страпон, золотой дождь, фистинг, сперма',149990]]};
+const people=[{name:'Паша',role:'01 / Жёсткий босс',description:'Доминирующий, грубый. Любит контролировать, держать за волосы и заставлять просить. Делает всё, что хочет с тобой.',initial:'П',services:[['Глубокий минет с плевками и пощёчинами',4000],['Жёсткое куни — вылижет до оргазма и слёз',9000],['Золотой дождь на грудь и лицо',14000],['Трах в пизду с удержанием за волосы',22000],['Полное доминирование: рот, пизда, жопа, сперма куда скажешь',45000]]},{name:'Андрюха',role:'02 / Грязный самец',description:'Дикий, похотливый, без тормозов. Любит грязь, слюни и чтобы всё было мокро. Трахает долго и жёстко.',initial:'А',services:[['Отсос стоя с слюнями до колен',3500],['Вылижет пизду и анус по очереди',10000],['Жёсткий трах в пизду стоя у стены',18000],['Анал с выталкиванием + конча внутрь',28000],['Грязный марафон: минет, куни, римминг, трах во все дыры',50000]]},{name:'Лёха',role:'03 / Тихий извращенец',description:'Молчаливый, но самый грязный. Специалист по самым стыдным желаниям. Делает то, о чём другие стесняются просить.',initial:'Л',services:[['Долгое вылизывание пизды и клитора',8000],['Римминг — язык глубоко в анус',12000],['Золотой дождь на тело + куни',16000],['Трах в пизду с пальцами в жопе',25000],['Максимум: все отверстия, слюни, сперма, полное подчинение',60000]]}];
+const vip={name:'VIP / Весь состав',services:[['Трое сразу: куни, римминг, трах, золотой дождь, сперма',149990]]};
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
 const reviews=[['«После номера про начальника наш генеральный попросил сценарий на следующий корпоратив.»','Вымышленная клиентка №01'],['«Пожарного вызывали на сцену три раза. Пожара так и не обнаружили.»','Вымышленная клиентка №02'],['«Взяли VIP. Бухгалтерия до сих пор не понимает, как провести эту статью расходов.»','Вымышленная клиентка №03']];
 const profiles=document.getElementById('profiles');
 people.forEach((p,i)=>{const a=document.createElement('article');a.className='profile';a.innerHTML='<div class="portrait"><span class="number" aria-hidden="true">'+p.initial+'</span><img alt="Фото: '+p.name+'"><label class="photo-button">Добавить фото<input type="file" accept="image/*" aria-label="Добавить фото: '+p.name+'"></label></div><div class="info"><div class="eyebrow">'+p.role+'</div><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="program">'+p.services.map(([name,price],j)=>'<button class="program-row" data-service="'+j+'" type="button"><span>'+name+'</span><strong>'+money(price)+'</strong></button>').join('')+'</div><div class="price"><strong>от '+money(p.services[0][1])+'</strong><button class="book-person">Выбрать ↗</button></div></div>';const img=a.querySelector('img');let previous;const input=a.querySelector('input');img.onerror=()=>{img.removeAttribute('src');a.querySelector('.number').hidden=false};img.onload=()=>a.querySelector('.number').hidden=true;input.onchange=()=>{const f=input.files[0];if(f&&f.type.startsWith('image/')){if(previous)URL.revokeObjectURL(previous);previous=URL.createObjectURL(f);img.src=previous}};a.querySelector('.book-person').onclick=()=>book(p,0);a.querySelectorAll('.program-row').forEach(b=>b.onclick=()=>book(p,Number(b.dataset.service)));profiles.append(a)});
-document.getElementById('tariffs').innerHTML='<article class="vip-program"><div><div class="eyebrow">Единый пакет / 03 артиста</div><h3>Трое сразу. Всё сразу.</h3><p>Доминирование, страпон, золотой дождь, фистинг, сперма. Каждый делает своё — без повторов.</p></div><div class="vip-action"><strong>'+money(149990)+'</strong><button id="bookVip">Выбрать VIP ↗</button></div></article>';
+document.getElementById('tariffs').innerHTML='<article class="vip-program"><div><div class="eyebrow">Единый пакет / 03 артиста</div><h3>Трое сразу. Всё сразу.</h3><p>Куни, римминг, трах, золотой дождь, сперма. Каждый делает своё — без повторов.</p></div><div class="vip-action"><strong>'+money(149990)+'</strong><button id="bookVip">Выбрать VIP ↗</button></div></article>';
 document.getElementById('bookVip').onclick=()=>book(vip,0);
 document.getElementById('quotes').innerHTML=reviews.map(r=>'<article class="review"><span class="stars">★★★★★</span><blockquote>'+r[0]+'</blockquote><small>'+r[1]+'</small></article>').join('');
 const d=document.getElementById('booking'),s=document.getElementById('package'),result=document.getElementById('result');let selected=null;
