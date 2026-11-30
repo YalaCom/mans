@@ -1,1 +1,491 @@
-TEMP
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>GENTLEMEN CLUB — Private</title>
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --surface2: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #e8e8e8;
+  --muted: #8a8a8a;
+  --accent: #c9a86c;
+  --accent-dim: #a88b4a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, label.button {
+  cursor: pointer;
+  font: inherit;
+  border: 0;
+  background: var(--accent);
+  color: #0a0a0a;
+  padding: 12px 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: background .2s;
+}
+button:hover, label.button:hover { background: #dfc07a; }
+button:focus-visible, a:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+header, main, footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: 4px;
+}
+nav { display: flex; gap: 28px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+nav a:hover { color: var(--text); }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero {
+  padding-block: 90px 80px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 48px;
+  align-items: end;
+  border-bottom: 1px solid var(--border);
+}
+h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 500; line-height: 1.05; }
+h1 {
+  font-size: clamp(48px, 7.5vw, 92px);
+  letter-spacing: -0.04em;
+  margin: 18px 0 24px;
+  font-weight: 600;
+}
+h1 em { color: var(--accent); font-style: normal; }
+.hero p { color: var(--muted); max-width: 420px; margin-bottom: 28px; font-size: 15px; }
+.hero .button {
+  display: inline-block;
+  background: var(--text);
+  color: var(--bg);
+  padding: 14px 26px;
+}
+.hero .button:hover { background: var(--accent); color: #0a0a0a; }
+
+.hero-side {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 36px 28px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.hero-side strong {
+  font-size: clamp(72px, 10vw, 110px);
+  line-height: 0.9;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.hero-side span { font-size: 22px; font-weight: 500; margin-top: 12px; display: block; }
+.hero-side p { font-size: 12px; color: var(--muted); margin-top: 16px; }
+
+.strip {
+  border-block: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-around;
+  gap: 12px;
+  overflow: hidden;
+}
+.strip span { flex-shrink: 0; }
+
+.section { padding-block: 72px; border-bottom: 1px solid var(--border); }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+h2 { font-size: clamp(36px, 5vw, 56px); letter-spacing: -0.03em; font-weight: 600; }
+h2 em { color: var(--accent); font-style: normal; }
+.section-head p { max-width: 260px; font-size: 13px; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.profile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: border-color .2s;
+}
+.profile:hover { border-color: var(--accent); }
+.portrait {
+  aspect-ratio: 3/4;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.portrait img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  position: absolute; inset: 0;
+}
+.portrait img:not([src]) { display: none; }
+.portrait .number {
+  font-size: 120px;
+  font-weight: 600;
+  color: #2a2a2a;
+  letter-spacing: -0.05em;
+}
+.portrait:after {
+  content: 'PRIVATE';
+  position: absolute;
+  top: 12px; right: 12px;
+  padding: 5px 9px;
+  background: #0a0a0acc;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  pointer-events: none;
+}
+.photo-button {
+  position: absolute;
+  bottom: 12px; left: 12px;
+  color: #fff;
+  background: #0a0a0ae0;
+  border: 1px solid var(--border);
+  padding: 7px 11px;
+  font-size: 11px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.photo-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.info { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.info h3 { font-size: 28px; margin: 6px 0 10px; font-weight: 600; letter-spacing: -0.02em; }
+.info p { font-size: 13px; color: var(--muted); min-height: 60px; line-height: 1.5; }
+
+.program { display: grid; margin: 18px 0 12px; }
+.program-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.program-row strong { color: var(--accent); white-space: nowrap; font-size: 12px; font-weight: 600; }
+.program-row:hover { background: #ffffff08; color: var(--text); }
+
+.price {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: auto;
+}
+.price strong { font-size: 20px; color: var(--accent); font-weight: 600; }
+.price button { padding: 9px 14px; font-size: 11px; }
+
+.vip-program {
+  padding: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  align-items: center;
+  gap: 40px;
+}
+.vip-program h3 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; margin: 12px 0; font-weight: 600; }
+.vip-program p { color: var(--muted); max-width: 440px; font-size: 14px; }
+.vip-action {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  border-left: 1px solid var(--border);
+  padding-left: 32px;
+}
+.vip-action strong {
+  font-size: clamp(32px, 5vw, 56px);
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.review {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+.review blockquote {
+  margin: 12px 0 18px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.stars { color: var(--accent); letter-spacing: 0.12em; font-size: 13px; }
+.review small { color: var(--muted); font-size: 12px; }
+
+.photo-note { font-size: 12px; color: var(--muted); margin-top: 20px; }
+
+footer {
+  padding-block: 28px 40px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  text-transform: uppercase;
+}
+
+dialog {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 32px;
+  width: min(420px, 92vw);
+  max-height: 90vh;
+}
+dialog::backdrop { background: #000c; }
+dialog h3 { font-size: 26px; margin: 10px 0; font-weight: 600; }
+dialog p { margin: 12px 0; color: var(--muted); font-size: 14px; }
+dialog select {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  margin: 8px 0 16px;
+}
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.ghost:hover { background: var(--text); color: var(--bg); }
+
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; padding-block: 20px; }
+  nav { gap: 16px; flex-wrap: wrap; }
+  .hero { grid-template-columns: 1fr; padding-block: 48px 40px; gap: 28px; }
+  .hero-side { min-height: 180px; }
+  .cards { grid-template-columns: 1fr; gap: 20px; }
+  .section { padding-block: 48px; }
+  .section-head { flex-direction: column; align-items: start; }
+  .vip-program { grid-template-columns: 1fr; padding: 28px; gap: 24px; }
+  .vip-action { border-left: 0; border-top: 1px solid var(--border); padding: 20px 0 0; }
+  .portrait { aspect-ratio: 4/5; }
+  footer { flex-direction: column; }
+  .strip span:nth-child(n+3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+#hero-photo-preview { display:block; width:100%; height:auto; object-fit:contain; border:1px solid var(--border); margin-bottom:12px; }
+#hero-photo-preview[hidden], #hero-photo-clear[hidden] { display:none !important; }
+.hero-photo-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+.hero-photo-picker { display:inline-block; cursor:pointer; padding:9px 12px; border:1px solid var(--border); color:var(--text); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+#hero-photo-input { position:absolute; width:1px; height:1px; opacity:0; }
+.hero-photo-controls:focus-within .hero-photo-picker { outline:1px solid var(--accent); outline-offset:3px; }
+#hero-photo-clear { padding:9px 12px; background:transparent; color:var(--muted); border:1px solid var(--border); }
+.hero-photo-status { color:var(--muted); font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">GENTLEMEN<br>CLUB <small>PRIVATE EDITION</small></a>
+  <nav aria-label="Навигация">
+    <a href="#club">Джентльмены</a>
+    <a href="#prices">VIP</a>
+    <a href="#reviews">Отзывы</a>
+  </nav>
+  <span class="eyebrow">Пародия · 2026</span>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">AFTER DARK / ДЕКАБРЬ 2026</div>
+      <h1>К чёрту<br><em>приличия.</em></h1>
+      <p>Корпоратив закончился? Вот и хрен с ним. Продолжаем до тех пор, пока HR не выключит музыку. Три сценических образа, 15 номеров и один незабываемый вымышленный вечер.</p>
+      <a class="button" href="#club">Выбрать спутника ↗</a>
+    </div>
+    <aside class="hero-side">
+      <img id="hero-photo-preview" alt="Фото для главного экрана" hidden>
+      <div class="hero-photo-controls"><label for="hero-photo-input" class="hero-photo-picker">Добавить фото</label><input id="hero-photo-input" type="file" accept="image/*"><button id="hero-photo-clear" type="button" hidden>Убрать</button></div>
+      <div id="hero-photo-status" role="status" class="hero-photo-status"></div>
+      <div class="eyebrow">Коллекция сезона</div>
+      <strong>03</strong>
+      <span>Три повода послать к чёрту приличия.</span>
+      <p>Закрытая шуточная коллекция. Никаких реальных услуг.</p>
+    </aside>
+  </section>
+
+  <div class="strip">
+    <span>★ NO DRESS CODE</span>
+    <span>★ AFTER DARK</span>
+    <span>★ PRIVATE CLUB</span>
+    <span>★ FUCK THE KPI</span>
+  </div>
+
+  <section id="club" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Коллекция</div>
+        <h2>Мужики. <em>Без фильтра.</em></h2>
+      </div>
+      <p>15 вымышленных сценических номеров. Выберите программу по вкусу.</p>
+    </div>
+    <div id="profiles" class="cards"></div>
+    <p class="photo-note">Фото выбираются локально на устройстве, без передачи на сервер. После перезагрузки их нужно выбрать заново.</p>
+  </section>
+
+  <section id="prices" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / Программа</div>
+        <h2>VIP. Без тормозов.</h2>
+      </div>
+      <p>Все цены шуточные. Оплата не предусмотрена.</p>
+    </div>
+    <div id="tariffs"></div>
+  </section>
+
+  <section id="reviews" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">03 / Впечатления</div>
+        <h2>Утром — не спрашивать.</h2>
+      </div>
+      <p>Вымышленные отзывы, написанные для шутки.</p>
+    </div>
+    <div id="quotes" class="cards"></div>
+  </section>
+</main>
+
+<footer>
+  <span>© GENTLEMEN CLUB · Пародийный проект</span>
+  <span>Без заказов, платежей и сбора данных.</span>
+</footer>
+
+<dialog id="booking">
+  <div class="eyebrow">Демо-бронирование</div>
+  <h3 id="bookingTitle"></h3>
+  <p>Выберите шуточную программу. Ничего не отправляется и не оплачивается.</p>
+  <label for="package">Программа</label>
+  <select id="package"></select>
+  <p id="result" aria-live="polite"></p>
+  <div class="actions">
+    <button id="confirm">Гулять так гулять</button>
+    <button class="ghost" id="close">Закрыть</button>
+  </div>
+</dialog>
+<script>
+const people=[{name:'Паша',role:'01 / Жёсткий босс',description:'Доминирующий, грубый. Любит контролировать, держать за волосы и заставлять просить. Делает всё, что хочет с тобой.',initial:'П',services:[['Глубокий минет с плевками и пощёчинами',4000],['Жёсткое куни — вылижет до оргазма и слёз',9000],['Золотой дождь на грудь и лицо',14000],['Трах в пизду с удержанием за волосы',22000],['Полное доминирование: рот, пизда, жопа, сперма куда скажешь',45000]]},{name:'Андрюха',role:'02 / Грязный самец',description:'Дикий, похотливый, без тормозов. Любит грязь, слюни и чтобы всё было мокро. Трахает долго и жёстко.',initial:'А',services:[['Отсос стоя с слюнями до колен',3500],['Вылижет пизду и анус по очереди',10000],['Жёсткий трах в пизду стоя у стены',18000],['Анал с выталкиванием + конча внутрь',28000],['Грязный марафон: минет, куни, римминг, трах во все дыры',50000]]},{name:'Лёха',role:'03 / Тихий извращенец',description:'Молчаливый, но самый грязный. Специалист по самым стыдным желаниям. Делает то, о чём другие стесняются просить.',initial:'Л',services:[['Долгое вылизывание пизды и клитора',8000],['Римминг — язык глубоко в анус',12000],['Золотой дождь на тело + куни',16000],['Трах в пизду с пальцами в жопе',25000],['Максимум: все отверстия, слюни, сперма, полное подчинение',60000]]}];
+const vip={name:'VIP / Весь состав',services:[['Трое сразу: куни, римминг, трах, золотой дождь, сперма',149990]]};
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+const reviews=[['«После номера про начальника наш генеральный попросил сценарий на следующий корпоратив.»','Вымышленная клиентка №01'],['«Пожарного вызывали на сцену три раза. Пожара так и не обнаружили.»','Вымышленная клиентка №02'],['«Взяли VIP. Бухгалтерия до сих пор не понимает, как провести эту статью расходов.»','Вымышленная клиентка №03']];
+const profiles=document.getElementById('profiles');
+people.forEach((p,i)=>{const a=document.createElement('article');a.className='profile';a.innerHTML='<div class="portrait"><span class="number" aria-hidden="true">'+p.initial+'</span><img alt="Фото: '+p.name+'"><label class="photo-button">Добавить фото<input type="file" accept="image/*" aria-label="Добавить фото: '+p.name+'"></label></div><div class="info"><div class="eyebrow">'+p.role+'</div><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="program">'+p.services.map(([name,price],j)=>'<button class="program-row" data-service="'+j+'" type="button"><span>'+name+'</span><strong>'+money(price)+'</strong></button>').join('')+'</div><div class="price"><strong>от '+money(p.services[0][1])+'</strong><button class="book-person">Выбрать ↗</button></div></div>';const img=a.querySelector('img');let previous;const input=a.querySelector('input');img.onerror=()=>{img.removeAttribute('src');a.querySelector('.number').hidden=false};img.onload=()=>a.querySelector('.number').hidden=true;input.onchange=()=>{const f=input.files[0];if(f&&f.type.startsWith('image/')){if(previous)URL.revokeObjectURL(previous);previous=URL.createObjectURL(f);img.src=previous}};a.querySelector('.book-person').onclick=()=>book(p,0);a.querySelectorAll('.program-row').forEach(b=>b.onclick=()=>book(p,Number(b.dataset.service)));profiles.append(a)});
+document.getElementById('tariffs').innerHTML='<article class="vip-program"><div><div class="eyebrow">Единый пакет / 03 артиста</div><h3>Трое сразу. Всё сразу.</h3><p>Куни, римминг, трах, золотой дождь, сперма. Каждый делает своё — без повторов.</p></div><div class="vip-action"><strong>'+money(149990)+'</strong><button id="bookVip">Выбрать VIP ↗</button></div></article>';
+document.getElementById('bookVip').onclick=()=>book(vip,0);
+document.getElementById('quotes').innerHTML=reviews.map(r=>'<article class="review"><span class="stars">★★★★★</span><blockquote>'+r[0]+'</blockquote><small>'+r[1]+'</small></article>').join('');
+const d=document.getElementById('booking'),s=document.getElementById('package'),result=document.getElementById('result');let selected=null;
+function book(person,index){selected=person;document.getElementById('bookingTitle').textContent=person.name;s.replaceChildren();person.services.forEach(([name,price],i)=>s.add(new Option(name+' — '+money(price),String(i))));s.selectedIndex=index;result.textContent='Итого: '+money(person.services[index][1]);d.showModal()}
+document.getElementById('close').onclick=()=>d.close();
+document.getElementById('confirm').onclick=()=>{const [name,price]=selected.services[Number(s.value)];result.textContent='Демо: '+selected.name+' / '+name+' / '+money(price)+'. Никакой реальной заявки не создано.'};
+s.onchange=()=>{result.textContent='Итого: '+money(selected.services[Number(s.value)][1])};
+(function(){
+  const input = document.getElementById('hero-photo-input');
+  const prev = document.getElementById('hero-photo-preview');
+  const clearBtn = document.getElementById('hero-photo-clear');
+  const status = document.getElementById('hero-photo-status');
+  let url = null;
+  if (!input || !prev) return;
+  input.onchange = () => {
+    const f = input.files[0];
+    if (f && f.type.startsWith('image/')) {
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(f);
+      prev.src = url;
+      prev.hidden = false;
+      if (clearBtn) clearBtn.hidden = false;
+      if (status) status.textContent = 'Фото добавлено';
+    }
+  };
+  if (clearBtn) clearBtn.onclick = () => {
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    prev.removeAttribute('src');
+    prev.hidden = true;
+    clearBtn.hidden = true;
+    if (status) status.textContent = '';
+    input.value = '';
+  };
+})();
+</script></body></html>
