@@ -344,6 +344,16 @@ dialog select {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Local hero image preview */
+#hero-photo-preview { display:block; width:100%; height:auto; object-fit:contain; border:1px solid var(--border); margin-bottom:12px; }
+#hero-photo-preview[hidden], #hero-photo-clear[hidden] { display:none !important; }
+.hero-photo-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+.hero-photo-picker { display:inline-block; cursor:pointer; padding:9px 12px; border:1px solid var(--border); color:var(--text); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+#hero-photo-input { position:absolute; width:1px; height:1px; opacity:0; }
+.hero-photo-controls:focus-within .hero-photo-picker { outline:1px solid var(--accent); outline-offset:3px; }
+#hero-photo-clear { padding:9px 12px; background:transparent; color:var(--muted); border:1px solid var(--border); }
+.hero-photo-status { color:var(--muted); font-size:11px; }
 </style>
 </head>
 <body>
@@ -366,6 +376,9 @@ dialog select {
       <a class="button" href="#club">Выбрать спутника ↗</a>
     </div>
     <aside class="hero-side">
+      <img id="hero-photo-preview" alt="Фото для главного экрана" hidden>
+      <div class="hero-photo-controls"><label for="hero-photo-input" class="hero-photo-picker">Добавить фото</label><input id="hero-photo-input" type="file" accept="image/*"><button id="hero-photo-clear" type="button" hidden>Убрать</button></div>
+      <div id="hero-photo-status" role="status" class="hero-photo-status"></div>
       <div class="eyebrow">Коллекция сезона</div>
       <strong>03</strong>
       <span>Три повода послать к чёрту приличия.</span>
@@ -447,4 +460,10 @@ function book(person,index){selected=person;document.getElementById('bookingTitl
 document.getElementById('close').onclick=()=>d.close();
 document.getElementById('confirm').onclick=()=>{const [name,price]=selected.services[Number(s.value)];result.textContent='Демо: '+selected.name+' / '+name+' / '+money(price)+'. Никакой реальной заявки не создано.'};
 s.onchange=()=>{result.textContent='Итого: '+money(selected.services[Number(s.value)][1])};
-</script></body></html>
+</script><script>
+(()=>{const input=document.getElementById('hero-photo-input'),img=document.getElementById('hero-photo-preview'),clear=document.getElementById('hero-photo-clear'),status=document.getElementById('hero-photo-status');let url=null;
+input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Выберите изображение.';return;}if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);img.onload=()=>{img.hidden=false;clear.hidden=false;status.textContent='Фото отображается только на этом устройстве до перезагрузки.';};img.onerror=()=>{img.hidden=true;clear.hidden=true;status.textContent='Не удалось открыть изображение.';if(url){URL.revokeObjectURL(url);url=null;}img.removeAttribute('src');};img.src=url;});
+clear.addEventListener('click',()=>{img.hidden=true;img.removeAttribute('src');input.value='';clear.hidden=true;status.textContent='';if(url){URL.revokeObjectURL(url);url=null;}});
+})();
+</script>
+</body></html>
